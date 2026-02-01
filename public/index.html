@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <h1 class="title"> REST API</h1>
+        <div id="homepage">
+            <h1>Hire in your area!</h1>
+            <div id="api"></div>
+        </div>
+
+        <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+        <script src="https://unpkg.com/react@15/dist/react.js"></script>
+        <script src="https://unpkg.com/react-dom@15/dist/react-dom.min.js"></script>
+
+        <!-- Create React Component -->
+        <script type="text/babel">
+
+var Paings = React.createClass({
+
+    getInitialState: function () {
+        return {
+            paings: []
+        };
+    },
+
+    render: function () {
+
+        var paings = this.state.paings.map(function (item, index) {
+
+            return (
+                <li key={index}>
+                    <span className={item.available ? "true" : "false"}></span>
+
+                    <span className="name">
+                        {item.name}
+                    </span>
+
+                    <span className="rank">
+                        {item.rank}
+                    </span>
+                </li>
+            );
+        });
+
+        return (
+            <div id="paing-container">
+
+                <form id="search" onSubmit={this.handleSubmit}>
+
+                    <label>Enter Latitude:</label>
+                    <input
+                        type="text"
+                        ref="lat"
+                        placeholder="latitude"
+                        required
+                    />
+
+                    <label>Enter Longitude:</label>
+                    <input
+                        type="text"
+                        ref="lng"
+                        placeholder="longitude"
+                        required
+                    />
+
+                    <input type="submit" value="Find" />
+
+                </form>
+
+                <ul>
+                    {paings}
+                </ul>
+
+            </div>
+        );
+    },
+
+    handleSubmit: function (e) {
+
+        e.preventDefault();
+
+        var lng = this.refs.lng.value;
+        var lat = this.refs.lat.value;
+
+        fetch('/api/paing?lng=' + lng + '&lat=' + lat)
+
+            .then(function (res) {
+                return res.json();
+            })
+
+            .then(json => {
+
+                this.setState({
+                    paings: json
+                });
+
+                console.log(json);
+
+            });
+
+    }
+
+});
+
+ReactDOM.render(
+    <Paings />,
+    document.getElementById('api')
+);
+
+</script>
+
+
+
+</body>
+</html>
